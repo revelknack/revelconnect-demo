@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RevelConnect — インターネット回線でつながる、ブラウザ通話サービス（デモ）" />
+  <title>RevelConnect｜ブラウザ通話サービス</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景の装飾 -->
+  <div class="bg-dots" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="RevelConnect ホーム">
+      <span class="logo-mark">RC</span>
+      <span class="logo-text">Revel<span class="logo-accent">Connect</span></span>
+    </a>
+    <nav class="header-nav">
+      <a href="#info" class="nav-link">サービス内容</a>
+      <a href="#requirements" class="nav-link">利用環境</a>
+      <span class="badge-demo">DEMO</span>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- 通話カード -->
+    <section class="call-card" aria-live="polite">
+      <p class="call-eyebrow">INTERNET CALLING</p>
+      <h1 class="call-title">インターネット回線で、<br />そのまま通話。</h1>
+      <p class="call-lead">アプリのインストール不要。ブラウザの「発信」ボタンから、すぐにオペレーターへつながります。</p>
+
+      <!-- ステータス表示 -->
+      <div class="status-area" data-state="idle">
+        <div class="avatar">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring ring2"></div>
+          <span class="avatar-label">RC</span>
+        </div>
+        <p class="status-text" id="statusText">通話の準備ができています</p>
+        <p class="status-timer" id="statusTimer">00:00</p>
+      </div>
+
+      <!-- 操作ボタン -->
+      <div class="controls">
+        <button class="btn btn-call" id="callBtn">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+          <span>発信する</span>
+        </button>
+
+        <div class="in-call-controls" id="inCallControls" hidden>
+          <button class="btn-round" id="muteBtn" aria-pressed="false" title="ミュート">
+            <svg class="ic-mic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>
+            <span class="round-label">ミュート</span>
+          </button>
+          <button class="btn-round" id="keypadBtn" title="キーパッド">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+            <span class="round-label">キーパッド</span>
+          </button>
+        </div>
+
+        <button class="btn btn-hangup" id="hangupBtn" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 9c-1.6 0-3.1.2-4.6.7v3.1c0 .4-.2.7-.5.9-.9.5-1.8 1.1-2.5 1.8-.2.2-.4.3-.7.3-.3 0-.5-.1-.7-.3l-2.5-2.5a.9.9 0 0 1-.3-.7c0-.3.1-.5.3-.7C3.4 8.5 7.5 7 12 7s8.6 1.5 11.5 3.9c.2.2.3.4.3.7 0 .3-.1.5-.3.7L21 14.8c-.2.2-.4.3-.7.3-.3 0-.5-.1-.7-.3-.8-.7-1.6-1.3-2.5-1.8-.3-.2-.5-.5-.5-.9V9.7C15.1 9.2 13.6 9 12 9z"/></svg>
+          <span>切断する</span>
+        </button>
+      </div>
+
+      <p class="call-note">※ パソコン・スマートフォン・タブレットでのWi-Fi接続以外の場合、データ通信料がかかります。</p>
+      <p class="call-note demo-note">※ 本ページはデモです。実際の電話発信は行われません。</p>
+    </section>
+
+    <!-- サイド情報 -->
+    <aside class="side">
+      <div class="side-card">
+        <div class="side-head">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z"/></svg>
+          <h2>電話でのお問合せ</h2>
+        </div>
+        <ul class="tel-list">
+          <li>
+            <span class="tel-area">東京</span>
+            <a class="tel-num" href="tel:0363011001">03-6301-1001</a>
+          </li>
+          <li>
+            <span class="tel-area">大阪</span>
+            <a class="tel-num" href="tel:0667330565">06-6733-0565</a>
+          </li>
+        </ul>
+        <p class="tel-hours">受付時間 平日 9:00〜18:00</p>
+      </div>
+
+      <div class="side-card links-card" id="info">
+        <h2 class="side-title">関連リンク</h2>
+        <ul class="link-list">
+          <li><a href="#">RevelConnect のサービス内容はこちら</a></li>
+          <li><a href="#requirements" id="openReq">ご利用環境・注意事項はこちら</a></li>
+          <li><a href="#">販売・営業に関するお問合せはこちら</a></li>
+          <li><a href="https://revelknack.com/" target="_blank" rel="noopener">ホームへ戻る</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Powered by <a href="https://revelknack.com/" target="_blank" rel="noopener">株式会社Revelknack</a>　|　RevelConnect Demo</p>
+  </footer>
+
+  <!-- 利用環境・注意事項モーダル -->
+  <div class="modal-overlay" id="reqModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+      <button class="modal-close" id="closeReq" aria-label="閉じる">&times;</button>
+      <h2 id="reqTitle" class="modal-title">利用環境・注意事項</h2>
+      <div class="modal-body">
+        <h3>動作環境</h3>
+        <ul>
+          <li>OS：Windows 10 / Windows 11、最新の iOS / Android</li>
+          <li>CPU：Intel Core i5（第8世代以降）または同等の AMD 製プロセッサ</li>
+          <li>ブラウザ：最新版の Google Chrome / Safari / Microsoft Edge</li>
+          <li>ネットワーク：下り 100kbps 以上（推奨 リンク速度 300kbps 以上）</li>
+        </ul>
+        <h3>ご注意</h3>
+        <ul>
+          <li>マイク・スピーカー（またはヘッドセット）が必要です。</li>
+          <li>Wi-Fi 接続以外の場合、別途データ通信料がかかります。</li>
+          <li>通信環境により、音声品質が低下する場合があります。</li>
+        </ul>
+      </div>
+      <button class="btn btn-call modal-ok" id="closeReq2">閉じる</button>
+    </div>
+  </div>
+
+  <!-- 着信音（簡易・Web Audio生成のため音声ファイル不要） -->
+  <script src="app.js"></script>
+</body>
+</html>
